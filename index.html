@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Permission Request</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <div class="wash wash-a"></div>
+      <div class="wash wash-b"></div>
+      <div class="grain"></div>
+    </div>
+
+    <main class="shell">
+      <!-- 1. Permission request -->
+      <section class="panel is-active" id="step-ask" data-step="ask">
+        <p class="doc-tag">Form REQ-047 · Confidential</p>
+        <h1 class="headline">Permission Request</h1>
+        <div class="letter">
+          <p class="salutation">Dear Boss,</p>
+          <p>
+            Your employee has been working very hard lately.
+          </p>
+          <p>
+            I’d like to request permission to take her out again.
+          </p>
+        </div>
+        <p class="question">Would you approve this request?</p>
+        <div class="cta-row">
+          <button type="button" class="btn btn-approve" id="btn-yes">
+            ❤️ Approve Request
+          </button>
+          <button type="button" class="btn btn-deny" id="btn-no">
+            🙈 Deny Request
+          </button>
+        </div>
+        <p class="hint" id="no-hint" hidden></p>
+        <p class="disclaimer">
+          No freelancers were overworked during the planning of this request.
+        </p>
+      </section>
+
+      <!-- 2. Approved -->
+      <section class="panel" id="step-approved" data-step="approved" hidden>
+        <div class="stamp" aria-hidden="true">
+          <span class="stamp-ring"></span>
+          <span class="stamp-check">✓</span>
+        </div>
+        <h2 class="headline sm">Request Approved ✅</h2>
+        <p class="sub">Thank you for your cooperation.</p>
+        <p class="sub soft">Please choose the approved outing details.</p>
+        <div class="nav-row single">
+          <button type="button" class="btn btn-approve" id="approved-next">
+            Continue →
+          </button>
+        </div>
+        <p class="disclaimer">HR has reviewed and approved this request.</p>
+      </section>
+
+      <!-- 3. Date -->
+      <section class="panel" id="step-day" data-step="day" hidden>
+        <p class="doc-tag">Section A · Scheduling</p>
+        <h2 class="headline sm">Proposed date</h2>
+        <p class="sub">
+          Available from this Friday onward.
+          <span class="sub-soft">
+            Friday &amp; Saturday: flexible timing.
+            Sunday and later: <strong>after 17:00 only</strong>.
+          </span>
+        </p>
+        <div class="day-grid" id="day-grid" role="listbox" aria-label="Choose a date"></div>
+        <div id="time-section" class="time-section" hidden>
+          <p class="time-label" id="time-label">Preferred time</p>
+          <p class="time-note" id="time-note"></p>
+          <div class="time-grid" id="time-grid" role="listbox" aria-label="Preferred time"></div>
+        </div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-ghost" data-back="approved">← Back</button>
+          <button type="button" class="btn btn-approve" id="day-next" disabled>
+            Next →
+          </button>
+        </div>
+        <p class="disclaimer">Management appreciates your cooperation.</p>
+      </section>
+
+      <!-- 4. Activity -->
+      <section class="panel" id="step-activity" data-step="activity" hidden>
+        <p class="doc-tag">Section B · Activity</p>
+        <h2 class="headline sm">Approved activity</h2>
+        <p class="sub">Please select one outing for your employee.</p>
+        <div class="choice-grid">
+          <button type="button" class="choice" data-activity="billiards" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">🎱</span>
+            <span class="choice-title">Billiards</span>
+            <span class="choice-desc">
+              Close by, good vibes, and just enough competition to keep things interesting.
+              <em>I promise not to get too smug if I win.</em>
+            </span>
+          </button>
+          <button type="button" class="choice" data-activity="golf" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">⛳</span>
+            <span class="choice-title">Chi Chi Golf</span>
+            <span class="choice-desc">
+              Road trip included.
+              Your playlist gets priority. 🚗🎶
+            </span>
+          </button>
+          <button type="button" class="choice" data-activity="bowling" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">🎳</span>
+            <span class="choice-title">Bowling</span>
+            <span class="choice-desc">
+              A classic outing with friendly competition.
+              <em>Winner gets unlimited bragging rights.</em>
+            </span>
+          </button>
+          <button type="button" class="choice" data-activity="surprise" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">✨</span>
+            <span class="choice-title">Surprise me</span>
+            <span class="choice-desc">
+              Dealer’s choice. I’ll plan something good.
+              <em>Management trusts my judgment. Mostly.</em>
+            </span>
+          </button>
+        </div>
+        <p class="sweet-note">
+          No matter what you choose, I’m just looking forward to spending more time with her. ❤️
+        </p>
+        <div class="nav-row">
+          <button type="button" class="btn btn-ghost" data-back="day">← Back</button>
+          <button type="button" class="btn btn-approve" id="activity-next" disabled>
+            Next →
+          </button>
+        </div>
+        <p class="disclaimer">
+          No freelancers were overworked during the planning of this request.
+        </p>
+      </section>
+
+      <!-- 5. Confirm -->
+      <section class="panel" id="step-confirm" data-step="confirm" hidden>
+        <p class="doc-tag">Section C · Final approval</p>
+        <h2 class="headline sm">Confirm &amp; file</h2>
+        <p class="sub">Review the request before submitting to the employee.</p>
+        <div class="summary" id="summary"></div>
+        <label class="field">
+          <span>Additional notes for management (optional)</span>
+          <textarea
+            id="note"
+            rows="3"
+            placeholder="e.g. Please go easy on her this week…"
+          ></textarea>
+        </label>
+        <div class="nav-row">
+          <button type="button" class="btn btn-ghost" id="confirm-back">← Back</button>
+          <button type="button" class="btn btn-approve" id="btn-send">
+            Submit Request ❤️
+          </button>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <p class="disclaimer">HR has reviewed and approved this request.</p>
+      </section>
+
+      <!-- 6. Done -->
+      <section class="panel" id="step-done" data-step="done" hidden>
+        <div class="stamp small" aria-hidden="true">
+          <span class="stamp-ring"></span>
+          <span class="stamp-check">✓</span>
+        </div>
+        <h2 class="headline sm">Request filed ✅</h2>
+        <p class="sub">
+          Thank you, Boss. Your decision has been recorded.
+          I’ll take good care of your employee.
+        </p>
+        <p class="recap" id="final-recap"></p>
+        <p class="disclaimer">Management appreciates your cooperation.</p>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

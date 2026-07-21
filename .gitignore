@@ -1,0 +1,3 @@
+# Optional: ignore secrets if you put them in a private override later
+# config.js is currently meant to be edited with your token for this personal page
+.DS_Store
